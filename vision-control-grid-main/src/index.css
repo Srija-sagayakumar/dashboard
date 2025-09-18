@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Traffic Control Dashboard Design System
+All colors MUST be HSL for perfect theming.
+*/
+
+@layer base {
+  :root {
+    /* Control Center Dark Theme */
+    --background: 220 13% 8%;
+    --foreground: 210 40% 95%;
+
+    --card: 220 13% 10%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 220 13% 12%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 13% 8%;
+
+    --secondary: 220 13% 15%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 220 13% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 220 13% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 18%;
+    --input: 220 13% 15%;
+    --ring: 217 91% 60%;
+
+    /* Traffic Signal Colors */
+    --signal-red: 0 84% 60%;
+    --signal-red-glow: 0 84% 60%;
+    --signal-amber: 45 100% 60%;
+    --signal-amber-glow: 45 100% 60%;
+    --signal-green: 120 60% 50%;
+    --signal-green-glow: 120 60% 50%;
+    
+    /* Status Colors */
+    --success: 120 60% 50%;
+    --warning: 45 100% 60%;
+    --danger: 0 84% 60%;
+    --info: 217 91% 60%;
+    
+    /* Traffic Flow Colors */
+    --flow-low: 120 60% 50%;
+    --flow-medium: 45 100% 60%;
+    --flow-high: 0 84% 60%;
+    
+    /* Gradients */
+    --gradient-control: linear-gradient(135deg, hsl(220 13% 10%), hsl(220 13% 8%));
+    --gradient-signal: linear-gradient(135deg, hsl(217 91% 60% / 0.1), hsl(217 91% 60% / 0.05));
+    --gradient-danger: linear-gradient(135deg, hsl(0 84% 60% / 0.1), hsl(0 84% 60% / 0.05));
+    
+    /* Shadows & Effects */
+    --shadow-control: 0 4px 20px hsl(220 13% 4% / 0.3);
+    --shadow-signal: 0 0 20px hsl(var(--signal-green) / 0.3);
+    --shadow-glow: 0 0 30px hsl(217 91% 60% / 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Keep same design for consistency - this is already dark themed */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Control Center Animations */
+  .pulse-signal {
+    animation: pulse-signal 2s infinite;
+  }
+
+  @keyframes pulse-signal {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  .blink-active {
+    animation: blink-active 1s infinite;
+  }
+
+  @keyframes blink-active {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.7; }
+  }
+
+  /* Traffic Flow Animation */
+  .flow-animation {
+    background: linear-gradient(45deg, transparent 33%, rgba(59, 130, 246, 0.1) 33%, rgba(59, 130, 246, 0.1) 66%, transparent 66%);
+    background-size: 30px 30px;
+    animation: flow-move 2s linear infinite;
+  }
+
+  @keyframes flow-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 30px 30px; }
+  }
+
+  /* Glowing effects */
+  .glow-green {
+    box-shadow: 0 0 15px hsl(var(--signal-green) / 0.5);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 15px hsl(var(--signal-red) / 0.5);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 15px hsl(var(--signal-amber) / 0.5);
+  }
+}
